@@ -1,16 +1,35 @@
 # PPG Mod Enabler
 
-A single-exe Windows tool that switches local C# mods back on in People Playground 1.28.81
-(Steam build 27681857) and in the older safe-mode build (25467926, 22 Sept 2026). User-facing instructions are in
-[README.txt](README.txt); this file covers how it works.
+A single-exe Windows tool that switches local C# mods back on in **People Playground 1.28.81**
+(Steam build 27681857). It also still knows the older safe-mode build (25467926, 22 Sept 2026).
 
-Download the exe from the [Releases](../../releases) page.
+This is a fork of [Nitro70/PPG-Mod-Enabler](https://github.com/Nitro70/PPG-Mod-Enabler), updated
+for the current game version.
+
+> **Status: beta.** Patching, compiling mods and undo were tested on a copy of the 1.28.81 game
+> files. How mods behave inside the running game has not been confirmed yet.
 
 > **Mods are code.** With mods switched on, any mod you load can do anything on your PC that
 > you can do. That is how the September 2026 Workshop worm spread. This tool backs up and
 > checks your mods, and blocks risky-looking ones until you allow them, but it cannot make an
 > untrusted mod safe. Version 1.28.81 has no suspicious-code check of its own any more, so this
 > tool's check is the only one.
+
+## How to use
+
+1. Close People Playground.
+2. Download `PPG-Mod-Enabler.exe` from the [Releases](../../releases) page and start it. The exe is
+   not signed, so Windows may warn about an unknown publisher.
+3. Type `1` and answer the questions. The tool makes a checked backup before it changes anything.
+4. Start the game and open the Mods menu.
+
+- **A mod says BLOCKED:** it looks risky. If you trust its author, close the game, run the tool and pick `4`.
+- **A mod says ERROR:** it does not compile with this game version.
+- **Undo:** pick `3`, or use Verify integrity of game files in Steam.
+- **After a game update:** mods are off again. Run the tool again; it refuses if the game code changed too much.
+
+Needs Windows 10 or 11. [README.txt](README.txt) has the full instructions; the rest of this page
+covers how the tool works.
 
 Not affiliated with or endorsed by Studio Minus. People Playground's own files are not
 included here; the tool edits your installed copy and keeps the original.
@@ -92,3 +111,8 @@ Mono.Cecil and Roslyn merged in with ILRepack, about 13 MB).
 
 Options for testing: `--game <dir>`, `--workshop <dir|none>`, `--backup-root <dir>`,
 `--action enable|scan|undo|review`, `--no-pause`.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The exe contains Mono.Cecil, Roslyn and .NET libraries, which are also
+MIT licensed, see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

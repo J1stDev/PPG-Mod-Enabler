@@ -5,6 +5,10 @@ Switches C# mods back on in People Playground 1.28.81 (Steam build 27681857).
 It also still knows the older "safe mode" version (the Steam update from
 22 September 2026, build 25467926), made after the Workshop malware incident.
 
+This is a beta. Patching, compiling mods and undo were tested on a copy of the
+1.28.81 game files. How mods behave inside the running game has not been
+confirmed yet.
+
 Read this first
 ---------------
 Mods are small programs. Once they are switched on, any mod you load can do
